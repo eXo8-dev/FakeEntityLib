@@ -1,0 +1,17 @@
+plugins {
+    id 'java'
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.18"
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:15.0'
+    implementation project(':abstraction')
+    implementation project(':api')
+    compileOnly paperweight.paperDevBundle("1.21.6-R0.1-SNAPSHOT")
+}
+
+tasks {
+    assemble {
+        dependsOn(reobfJar)
+    }
+}
